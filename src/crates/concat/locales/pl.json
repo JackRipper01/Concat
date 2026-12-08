@@ -108,6 +108,7 @@
   "clipInspector.changePitchWithSpeed": "Zmieniaj wysokość dźwięku razem z prędkością",
   "clipInspector.chromaKey": "Kluczowanie koloru",
   "clipInspector.crop": "Kadrowanie",
+  "clipInspector.cropOnStage": "Crop on the preview",
   "clipInspector.customRemoval": "Usuwanie ręczne",
   "clipInspector.darken": "Ciemniej",
   "clipInspector.effectLibrary": "Biblioteka efektów",

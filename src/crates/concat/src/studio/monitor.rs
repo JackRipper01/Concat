@@ -136,6 +136,20 @@ impl Studio {
                 flat.highlighted = true;
             }
         }
+        // While a picture is cropped on the stage it is drawn whole, so the
+        // crop box over it has the picture to be cut from; see `cropping`.
+        if let Some(target) = self.crop_target().and_then(|id| self.clip(id))
+            && let Some(media) = doc_view::media_of(self.doc(), target)
+        {
+            let (path, start) = (media.path.clone(), doc_view::start_s(target));
+            if let Some(flat) = own
+                .get_or_insert_with(|| (*clips).clone())
+                .iter_mut()
+                .find(|flat| flat.path == path && (flat.start - start).abs() < 1e-6)
+            {
+                flat.crop = None;
+            }
+        }
         let clips = own.map(std::sync::Arc::new).unwrap_or(clips);
         let settings = session.frame();
         if !painted_all {
@@ -203,6 +217,9 @@ impl Studio {
         // The transport owns the monitor from here; a frame from under a
         // pointer that happens to be over the lanes must not stay on it.
         self.end_hover();
+        // Played, the picture is the finished one: cropped, not drawn
+        // whole under the crop box.
+        self.end_crop();
         self.playing = true;
         log::debug!("playback: playing from {:.3}s", self.playhead);
         self.host.playback.play(f64::from(self.playhead));

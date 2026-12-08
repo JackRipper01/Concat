@@ -108,6 +108,7 @@
   "clipInspector.changePitchWithSpeed": "Change pitch with speed",
   "clipInspector.chromaKey": "Chroma key",
   "clipInspector.crop": "Crop",
+  "clipInspector.cropOnStage": "Crop on the preview",
   "clipInspector.customRemoval": "Custom removal",
   "clipInspector.darken": "Darken",
   "clipInspector.effectLibrary": "Effect library",

@@ -108,6 +108,7 @@
   "clipInspector.changePitchWithSpeed": "تغيير طبقة الصوت مع السرعة",
   "clipInspector.chromaKey": "مفتاح الكروما",
   "clipInspector.crop": "اقتصاص",
+  "clipInspector.cropOnStage": "Crop on the preview",
   "clipInspector.customRemoval": "إزالة مخصّصة",
   "clipInspector.darken": "تغميق",
   "clipInspector.effectLibrary": "مكتبة التأثيرات",

@@ -77,6 +77,11 @@ impl Studio {
             return;
         }
         self.transition_selected = None;
+        // Cropping on the stage is for the one picture it was turned on
+        // for; a press on another clip leaves it.
+        if self.crop_mode.as_deref() != Some(id) {
+            self.end_crop();
+        }
         let already = self.selection.iter().any(|held| held == id);
         self.selection = if additive {
             if already {
@@ -321,6 +326,7 @@ impl Studio {
             | Gesture::TextWidth { .. }
             | Gesture::TextHeight { .. }
             | Gesture::StageMask { .. }
+            | Gesture::StageCrop { .. }
             | Gesture::Paint { .. } => {}
         }
         if let (Some(now), Gesture::Move { lifted, .. }) = (now_lifted, &mut gesture) {
@@ -429,6 +435,7 @@ impl Studio {
             | Gesture::TextWidth { .. }
             | Gesture::TextHeight { .. }
             | Gesture::StageMask { .. }
+            | Gesture::StageCrop { .. }
             | Gesture::Paint { .. }) => {
                 self.echo = Some(echo);
                 self.gesture = other;

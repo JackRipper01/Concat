@@ -108,6 +108,7 @@
   "clipInspector.changePitchWithSpeed": "Cambiar el tono con la velocidad",
   "clipInspector.chromaKey": "Croma",
   "clipInspector.crop": "Recortar",
+  "clipInspector.cropOnStage": "Recortar en la vista previa",
   "clipInspector.customRemoval": "Eliminación manual",
   "clipInspector.darken": "Oscurecer",
   "clipInspector.effectLibrary": "Biblioteca de efectos",

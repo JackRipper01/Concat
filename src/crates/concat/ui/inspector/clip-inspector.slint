@@ -1499,6 +1499,9 @@ export component VideoPanel inherits VerticalLayout {
     /// What the automatic cutout keeps: 0 auto, 1 person, 2 object.
     callback cutout-subject(index: int);
     callback cutout-clear();
+    /// Cropping on the stage turned on or off: the crop a box over the
+    /// whole picture, dragged like the transform's.
+    callback crop-mode(on: bool);
 
     /// A shape is a figure, not footage: there is no background to take
     /// away and nothing to crop off its edges, so those sections stay out
@@ -1554,6 +1557,10 @@ export component VideoPanel inherits VerticalLayout {
     property <float> crop-top;
     property <float> crop-right;
     property <float> crop-bottom;
+    /// Whether the crop is a box on the stage, seeded like the numbers: the
+    /// switch writes its own state, and cropping also ends without it - on
+    /// play, on export - so a binding alone would be left behind.
+    property <bool> cropping;
     property <float> feather;
     property <float> mask-x;
     property <float> mask-y;
@@ -1616,6 +1623,7 @@ export component VideoPanel inherits VerticalLayout {
         root.crop-top = root.selected.crop-top;
         root.crop-right = root.selected.crop-right;
         root.crop-bottom = root.selected.crop-bottom;
+        root.cropping = root.selected.crop-mode;
     }
 
     property <[string]> blends: [
@@ -2418,6 +2426,13 @@ export component VideoPanel inherits VerticalLayout {
         }
 
         if crop.open: SectionBody {
+            // The crop as a box on the stage, dragged like the transform's.
+            if root.selected.crop-on-stage: SwitchRow {
+                label: I18n.t("clipInspector.cropOnStage");
+                checked <=> root.cropping;
+                toggled(on) => { root.crop-mode(on); }
+            }
+
             Param {
                 label: I18n.t("common.left");
                 value <=> root.crop-left;

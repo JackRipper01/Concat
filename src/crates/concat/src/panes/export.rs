@@ -136,6 +136,9 @@ impl ExportPane {
     pub fn update(&mut self, msg: ExportMsg, studio: &mut Studio) {
         match msg {
             ExportMsg::Open => {
+                // The sheet's preview is the monitor's frame: cropping on
+                // the stage ends, so it shows the picture as it exports.
+                studio.end_crop();
                 self.open = true;
                 self.phase = ExportPhase::Idle;
                 self.message.clear();

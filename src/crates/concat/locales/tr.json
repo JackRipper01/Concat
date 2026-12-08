@@ -108,6 +108,7 @@
   "clipInspector.changePitchWithSpeed": "Perdeyi hızla değiştir",
   "clipInspector.chromaKey": "Chroma key",
   "clipInspector.crop": "Kırp",
+  "clipInspector.cropOnStage": "Crop on the preview",
   "clipInspector.customRemoval": "Özel kaldırma",
   "clipInspector.darken": "Koyulaştır",
   "clipInspector.effectLibrary": "Efekt kitaplığı",

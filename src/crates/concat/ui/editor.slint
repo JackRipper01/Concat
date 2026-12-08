@@ -343,6 +343,8 @@ export global Editor {
     callback cutout-painting(on: bool);
     callback cutout-subject(index: int);
     callback cutout-clear();
+    /// Cropping on the stage: the crop a box over the whole picture.
+    callback crop-mode(on: bool);
     callback clip-enhance-set(on: bool);
     /// The Enhance section's settings and its preview; see EnhancePanel.
     /// `scale` is times larger, zero for Auto.

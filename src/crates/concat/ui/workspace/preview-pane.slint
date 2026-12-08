@@ -564,6 +564,160 @@ component MaskItem inherits Rectangle {
     }
 }
 
+/// The selected picture being cropped on the stage, drawn whole under it:
+/// the part the crop cuts away shaded, the box's outline with its thirds,
+/// and its grips - the corners and the edges' midpoints, numbered from 30
+/// after the mask's; see `cropping::CropGrip`. A press inside the box is
+/// the floor's, which slides the crop across the picture.
+component CropItem inherits Rectangle {
+    in property <StageItemData> item;
+
+    callback grip-pressed(grip: int, x: float, y: float);
+    callback dragged(x: float, y: float, snap: bool);
+    callback released();
+
+    // The corners, in pixels: clockwise from the source's top left.
+    property <length> ax: root.item.crop-ax * root.width;
+    property <length> ay: root.item.crop-ay * root.height;
+    property <length> bx: root.item.crop-bx * root.width;
+    property <length> by: root.item.crop-by * root.height;
+    property <length> cx: root.item.crop-cx * root.width;
+    property <length> cy: root.item.crop-cy * root.height;
+    property <length> dx: root.item.crop-dx * root.width;
+    property <length> dy: root.item.crop-dy * root.height;
+
+    background: transparent;
+
+    // What the crop cuts away, dimmed rather than hidden, so the cut can
+    // be judged against what it leaves.
+    Path {
+        x: 0;
+        y: 0;
+        width: root.width;
+        height: root.height;
+        viewbox-width: 1000;
+        viewbox-height: 1000;
+        // Stretched to the stage, not kept square, so the lines land where
+        // the grips do on a frame of any shape.
+        fit: fill;
+        commands: root.item.crop-shade;
+        fill: #000000a0;
+        fill-rule: evenodd;
+    }
+    Path {
+        x: 0;
+        y: 0;
+        width: root.width;
+        height: root.height;
+        viewbox-width: 1000;
+        viewbox-height: 1000;
+        // Stretched to the stage, not kept square, so the lines land where
+        // the grips do on a frame of any shape.
+        fit: fill;
+        commands: root.item.crop-thirds;
+        stroke: #ffffff66;
+        stroke-width: 1px;
+    }
+    // A dark line under a light one, as the mask's, so it reads over any
+    // picture.
+    Path {
+        x: 0;
+        y: 0;
+        width: root.width;
+        height: root.height;
+        viewbox-width: 1000;
+        viewbox-height: 1000;
+        // Stretched to the stage, not kept square, so the lines land where
+        // the grips do on a frame of any shape.
+        fit: fill;
+        commands: root.item.crop-path;
+        stroke: Theme.stage;
+        stroke-width: 3px;
+    }
+    Path {
+        x: 0;
+        y: 0;
+        width: root.width;
+        height: root.height;
+        viewbox-width: 1000;
+        viewbox-height: 1000;
+        // Stretched to the stage, not kept square, so the lines land where
+        // the grips do on a frame of any shape.
+        fit: fill;
+        commands: root.item.crop-path;
+        stroke: #ffffff;
+        stroke-width: 1.25px;
+    }
+
+    // The corners.
+    Grip {
+        at-x: root.ax; at-y: root.ay;
+        stage-w: root.width; stage-h: root.height;
+        cursor: MouseCursor.nwse-resize;
+        pressed(x, y) => { root.grip-pressed(30, x, y); }
+        dragged(x, y, snap) => { root.dragged(x, y, snap); }
+        released => { root.released(); }
+    }
+    Grip {
+        at-x: root.bx; at-y: root.by;
+        stage-w: root.width; stage-h: root.height;
+        cursor: MouseCursor.nesw-resize;
+        pressed(x, y) => { root.grip-pressed(31, x, y); }
+        dragged(x, y, snap) => { root.dragged(x, y, snap); }
+        released => { root.released(); }
+    }
+    Grip {
+        at-x: root.cx; at-y: root.cy;
+        stage-w: root.width; stage-h: root.height;
+        cursor: MouseCursor.nwse-resize;
+        pressed(x, y) => { root.grip-pressed(32, x, y); }
+        dragged(x, y, snap) => { root.dragged(x, y, snap); }
+        released => { root.released(); }
+    }
+    Grip {
+        at-x: root.dx; at-y: root.dy;
+        stage-w: root.width; stage-h: root.height;
+        cursor: MouseCursor.nesw-resize;
+        pressed(x, y) => { root.grip-pressed(33, x, y); }
+        dragged(x, y, snap) => { root.dragged(x, y, snap); }
+        released => { root.released(); }
+    }
+
+    // The edges' midpoints: top, right, bottom, left.
+    Grip {
+        at-x: (root.ax + root.bx) / 2; at-y: (root.ay + root.by) / 2;
+        stage-w: root.width; stage-h: root.height;
+        cursor: MouseCursor.ns-resize;
+        pressed(x, y) => { root.grip-pressed(34, x, y); }
+        dragged(x, y, snap) => { root.dragged(x, y, snap); }
+        released => { root.released(); }
+    }
+    Grip {
+        at-x: (root.bx + root.cx) / 2; at-y: (root.by + root.cy) / 2;
+        stage-w: root.width; stage-h: root.height;
+        cursor: MouseCursor.ew-resize;
+        pressed(x, y) => { root.grip-pressed(35, x, y); }
+        dragged(x, y, snap) => { root.dragged(x, y, snap); }
+        released => { root.released(); }
+    }
+    Grip {
+        at-x: (root.cx + root.dx) / 2; at-y: (root.cy + root.dy) / 2;
+        stage-w: root.width; stage-h: root.height;
+        cursor: MouseCursor.ns-resize;
+        pressed(x, y) => { root.grip-pressed(36, x, y); }
+        dragged(x, y, snap) => { root.dragged(x, y, snap); }
+        released => { root.released(); }
+    }
+    Grip {
+        at-x: (root.dx + root.ax) / 2; at-y: (root.dy + root.ay) / 2;
+        stage-w: root.width; stage-h: root.height;
+        cursor: MouseCursor.ew-resize;
+        pressed(x, y) => { root.grip-pressed(37, x, y); }
+        dragged(x, y, snap) => { root.dragged(x, y, snap); }
+        released => { root.released(); }
+    }
+}
+
 /// One snap line, dashed by hand: Slint's Path strokes have no dash pattern,
 /// so the line is a run of short rectangles along the axis it marks. Thin and
 /// in the accent, the same as the box it is guiding.
@@ -714,7 +868,8 @@ component StageOverlay inherits Rectangle {
         y: 0;
         width: root.width;
         height: root.height;
-        if entry.selected && !root.picking: StageItem {
+        // Cropping on the stage, the crop box stands in for the clip's own.
+        if entry.selected && !entry.crop && !root.picking: StageItem {
             x: 0;
             y: 0;
             width: parent.width;
@@ -725,7 +880,17 @@ component StageOverlay inherits Rectangle {
             released => { root.released(); }
         }
         // Over the clip's own box, so a mask grip on its edge wins.
-        if entry.selected && entry.mask >= 0 && !root.painting && !root.picking: MaskItem {
+        if entry.selected && entry.mask >= 0 && !entry.crop && !root.painting && !root.picking: MaskItem {
+            x: 0;
+            y: 0;
+            width: parent.width;
+            height: parent.height;
+            item: entry;
+            grip-pressed(grip, x, y) => { root.grip-pressed(entry.id, grip, x, y); }
+            dragged(x, y, snap) => { root.dragged(x, y, snap); }
+            released => { root.released(); }
+        }
+        if entry.selected && entry.crop && !root.picking: CropItem {
             x: 0;
             y: 0;
             width: parent.width;

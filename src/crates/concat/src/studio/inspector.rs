@@ -403,7 +403,7 @@ fn set_field(clip: &mut Item, kind: Kind, field: ClipField, value: f64, at: Tick
 
 /// A crop as an item holds it: two opposite edges always leaving some of
 /// the picture between them, and none at all when nothing is cut.
-fn tidy_crop(mut crop: model::Crop) -> Option<model::Crop> {
+pub(super) fn tidy_crop(mut crop: model::Crop) -> Option<model::Crop> {
     const MOST: f64 = 0.95;
     for (a, b) in [
         (&mut crop.left, &mut crop.right),

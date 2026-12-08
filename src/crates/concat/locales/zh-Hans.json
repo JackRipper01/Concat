@@ -108,6 +108,7 @@
   "clipInspector.changePitchWithSpeed": "音调随速度变化",
   "clipInspector.chromaKey": "色度抠像",
   "clipInspector.crop": "裁剪",
+  "clipInspector.cropOnStage": "Crop on the preview",
   "clipInspector.customRemoval": "自定义移除",
   "clipInspector.darken": "变暗",
   "clipInspector.effectLibrary": "效果库",

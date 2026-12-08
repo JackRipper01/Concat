@@ -66,6 +66,8 @@ mod backdrop;
 mod beats;
 mod consolidate;
 use consolidate::MergeJob;
+mod cropping;
+use cropping::{CropFrame, CropGrip};
 mod masking;
 mod masks;
 use masking::{MaskFrame, MaskGrip};
@@ -599,6 +601,16 @@ pub enum Gesture {
         clip: String,
         grip: MaskGrip,
         frame: MaskFrame,
+        from: (f64, f64),
+    },
+    /// A grip of the crop box dragged, or its inside: the crop as the press
+    /// found it, the whole picture placed in the frame, and the press in
+    /// fractions of the source.
+    StageCrop {
+        clip: String,
+        grip: CropGrip,
+        crop: model::Crop,
+        frame: CropFrame,
         from: (f64, f64),
     },
     /// A brush on the stage: the stroke so far, in source fractions for
@@ -1338,6 +1350,10 @@ pub struct Studio {
     /// The colour knob whose eyedropper is armed: the next press on the
     /// stage picks its colour off the clip's own picture, not the frame's.
     pub picking: Option<ColourPick>,
+    /// The picture crop mode was turned on for, by id: while it is still
+    /// the one selected, the stage draws it whole with its crop as a box
+    /// to drag. See `cropping`.
+    pub crop_mode: Option<String>,
     /// The mask analyses running, by media id, and how far each has got.
     cutout_jobs: HashMap<String, (bool, f32)>,
     /// The stabilization analyses running, by media id, and how far each
@@ -3069,6 +3085,7 @@ impl Studio {
             brush_size: 0.06,
             painting: true,
             picking: None,
+            crop_mode: None,
             cutout_jobs: HashMap::new(),
             stabilize_jobs: HashMap::new(),
             voice_jobs: HashMap::new(),

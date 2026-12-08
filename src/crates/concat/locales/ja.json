@@ -108,6 +108,7 @@
   "clipInspector.changePitchWithSpeed": "速度に合わせてピッチを変える",
   "clipInspector.chromaKey": "クロマキー",
   "clipInspector.crop": "クロップ",
+  "clipInspector.cropOnStage": "Crop on the preview",
   "clipInspector.customRemoval": "カスタム削除",
   "clipInspector.darken": "暗くする",
   "clipInspector.effectLibrary": "エフェクトライブラリ",

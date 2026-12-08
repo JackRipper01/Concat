@@ -108,6 +108,7 @@
   "clipInspector.changePitchWithSpeed": "গতির সঙ্গে পিচ বদলান",
   "clipInspector.chromaKey": "ক্রোমা কি",
   "clipInspector.crop": "ক্রপ",
+  "clipInspector.cropOnStage": "Crop on the preview",
   "clipInspector.customRemoval": "কাস্টম রিমুভাল",
   "clipInspector.darken": "গাঢ় করুন",
   "clipInspector.effectLibrary": "ইফেক্ট লাইব্রেরি",

@@ -1268,6 +1268,8 @@ impl Studio {
             crop_top: picture.crop.map(|crop| crop.top as f32).unwrap_or(0.0),
             crop_right: picture.crop.map(|crop| crop.right as f32).unwrap_or(0.0),
             crop_bottom: picture.crop.map(|crop| crop.bottom as f32).unwrap_or(0.0),
+            crop_on_stage: self.crops_on_stage(clip),
+            crop_mode: self.crop_target() == Some(id.as_str()),
             masks: ModelRc::new(VecModel::from(mask_rows)),
             mask_index,
             mask: current_mask.map_or(-1, masks::shape_place),

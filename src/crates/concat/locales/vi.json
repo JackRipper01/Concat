@@ -108,6 +108,7 @@
   "clipInspector.changePitchWithSpeed": "Đổi cao độ theo tốc độ",
   "clipInspector.chromaKey": "Chroma key",
   "clipInspector.crop": "Cắt",
+  "clipInspector.cropOnStage": "Crop on the preview",
   "clipInspector.customRemoval": "Xóa tùy chỉnh",
   "clipInspector.darken": "Làm tối",
   "clipInspector.effectLibrary": "Thư viện hiệu ứng",

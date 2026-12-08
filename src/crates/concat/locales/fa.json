@@ -108,6 +108,7 @@
   "clipInspector.changePitchWithSpeed": "تغییر Pitch همراه با سرعت",
   "clipInspector.chromaKey": "کروماکی",
   "clipInspector.crop": "برش",
+  "clipInspector.cropOnStage": "Crop on the preview",
   "clipInspector.customRemoval": "حذف سفارشی",
   "clipInspector.darken": "تیره‌تر",
   "clipInspector.effectLibrary": "افکت کتابخانه",

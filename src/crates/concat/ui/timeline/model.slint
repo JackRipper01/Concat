@@ -451,6 +451,10 @@ export struct SelectedClipData {
     crop-top: float,
     crop-right: float,
     crop-bottom: float,
+    /// whether the crop can be a box on the stage - a video or a still -
+    /// and whether it is one now
+    crop-on-stage: bool,
+    crop-mode: bool,
     /// the masks, top first, and which row is the current one, -1 for
     /// none; the current one's shape as a place in the picker (linear,
     /// mirror, circle, rectangle, heart, star), -1 for none; whether it is
@@ -704,6 +708,24 @@ export struct StageItemData {
     mask-ry: float,
     mask-fx: float,
     mask-fy: float,
+    /// The selected picture is being cropped on the stage: it is drawn
+    /// whole, and its crop is a box over it - the box's outline, the cut
+    /// away part of the picture for an even-odd shade and the thirds
+    /// across the box, as path commands on the thousand-unit box, and its
+    /// corners in fractions of the frame, clockwise from the source's top
+    /// left.
+    crop: bool,
+    crop-path: string,
+    crop-shade: string,
+    crop-thirds: string,
+    crop-ax: float,
+    crop-ay: float,
+    crop-bx: float,
+    crop-by: float,
+    crop-cx: float,
+    crop-cy: float,
+    crop-dx: float,
+    crop-dy: float,
 }
 
 /// One snap guide across the stage while a picture is dragged: the line the

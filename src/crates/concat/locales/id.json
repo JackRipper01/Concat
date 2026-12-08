@@ -108,6 +108,7 @@
   "clipInspector.changePitchWithSpeed": "Ubah nada mengikuti kecepatan",
   "clipInspector.chromaKey": "Kunci kroma",
   "clipInspector.crop": "Pangkas",
+  "clipInspector.cropOnStage": "Crop on the preview",
   "clipInspector.customRemoval": "Hapus kustom",
   "clipInspector.darken": "Gelapkan",
   "clipInspector.effectLibrary": "Pustaka efek",

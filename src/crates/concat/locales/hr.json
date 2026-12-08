@@ -108,6 +108,7 @@
   "clipInspector.changePitchWithSpeed": "Mijenjaj visinu tona s brzinom",
   "clipInspector.chromaKey": "Chroma key",
   "clipInspector.crop": "Obreži",
+  "clipInspector.cropOnStage": "Crop on the preview",
   "clipInspector.customRemoval": "Prilagođeno uklanjanje",
   "clipInspector.darken": "Zatamni",
   "clipInspector.effectLibrary": "Biblioteka efekata",

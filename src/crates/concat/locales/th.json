@@ -108,6 +108,7 @@
   "clipInspector.changePitchWithSpeed": "เปลี่ยนพิทช์ตามความเร็ว",
   "clipInspector.chromaKey": "โครมาคีย์",
   "clipInspector.crop": "ครอบตัด",
+  "clipInspector.cropOnStage": "Crop on the preview",
   "clipInspector.customRemoval": "ลบแบบกำหนดเอง",
   "clipInspector.darken": "ทำให้มืดลง",
   "clipInspector.effectLibrary": "คลังเอฟเฟกต์",

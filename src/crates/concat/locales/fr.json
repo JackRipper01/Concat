@@ -108,6 +108,7 @@
   "clipInspector.changePitchWithSpeed": "Changer la hauteur avec la vitesse",
   "clipInspector.chromaKey": "Incrustation chroma",
   "clipInspector.crop": "Recadrage",
+  "clipInspector.cropOnStage": "Crop on the preview",
   "clipInspector.customRemoval": "Suppression manuelle",
   "clipInspector.darken": "Obscurcir",
   "clipInspector.effectLibrary": "Bibliothèque d'effets",

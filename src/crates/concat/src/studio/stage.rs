@@ -75,11 +75,14 @@ impl Studio {
             let (w, h) = doc_view::figure_box(&doc_view::shape(clip).cloned().unwrap_or_default());
             (w * height * scale / width, h * height * scale / height)
         } else {
+            // A picture being cropped on the stage is drawn whole, its crop
+            // a box over it; see `cropping`.
+            let crop = clip.picture.crop.filter(|_| !self.is_cropping(clip));
             let source = doc_view::media_of(self.doc(), clip)
                 .and_then(|item| item.size)
                 .map(|size| (f64::from(size.width.get()), f64::from(size.height.get())))
                 // What is left after the crop is what gets fitted.
-                .map(|(w, h)| match clip.picture.crop {
+                .map(|(w, h)| match crop {
                     Some(crop) => (
                         w * (1.0 - crop.left - crop.right).max(0.1),
                         h * (1.0 - crop.top - crop.bottom).max(0.1),
@@ -201,6 +204,21 @@ impl Studio {
                     (item.mask_rx, item.mask_ry) = grips[4];
                     (item.mask_fx, item.mask_fy) = grips[5];
                 }
+                // The crop box, over the whole picture, while it is cropped
+                // on the stage.
+                if selected && self.is_cropping(clip) {
+                    let frame = self.crop_frame(clip);
+                    let crop = cropping::edges_of(clip.picture.crop);
+                    let [a, b, c, d] = frame.corners(crop).map(|(x, y)| (x as f32, y as f32));
+                    item.crop = true;
+                    item.crop_path = frame.outline(crop).into();
+                    item.crop_shade = frame.shade(crop).into();
+                    item.crop_thirds = frame.thirds(crop).into();
+                    (item.crop_ax, item.crop_ay) = a;
+                    (item.crop_bx, item.crop_by) = b;
+                    (item.crop_cx, item.crop_cy) = c;
+                    (item.crop_dx, item.crop_dy) = d;
+                }
                 item
             })
             .collect()
@@ -261,6 +279,34 @@ impl Studio {
             return;
         }
         let (x, y) = (f64::from(x), f64::from(y));
+        // Cropping on the stage: a press inside the box slides the crop
+        // across the picture, and one on the cut-away part does nothing. A
+        // press off the picture leaves cropping and is taken as any other.
+        if let Some(id) = self.crop_target().map(str::to_owned)
+            && let Some(clip) = self.clip(&id).cloned()
+        {
+            let frame = self.crop_frame(&clip);
+            let (u, v) = frame.source_of((x, y));
+            if (0.0..=1.0).contains(&u) && (0.0..=1.0).contains(&v) {
+                let crop = cropping::edges_of(clip.picture.crop);
+                let inside = (crop.left..=1.0 - crop.right).contains(&u)
+                    && (crop.top..=1.0 - crop.bottom).contains(&v);
+                self.gesture = Gesture::None;
+                if inside && !self.lane_locked(clip.lane) {
+                    self.flush_commit();
+                    self.begin_echo();
+                    self.gesture = Gesture::StageCrop {
+                        clip: id,
+                        grip: CropGrip::Pan,
+                        crop,
+                        frame,
+                        from: (u, v),
+                    };
+                }
+                return;
+            }
+            self.end_crop();
+        }
         // As on the lanes: what the inspector holds for the current
         // selection lands before the selection changes under it - and a
         // press on the floor, which clears it, is the commonest way out of
@@ -377,6 +423,23 @@ impl Studio {
                     f64::from(x) * f64::from(width),
                     f64::from(y) * f64::from(height),
                 ),
+            };
+            return;
+        }
+        // A grip of the crop box: the crop is what moves, not the picture.
+        if let Some(grip) = CropGrip::of(grip) {
+            if !self.is_cropping(&clip) {
+                return;
+            }
+            let frame = self.crop_frame(&clip);
+            self.flush_commit();
+            self.begin_echo();
+            self.gesture = Gesture::StageCrop {
+                clip: id.to_owned(),
+                grip,
+                crop: cropping::edges_of(clip.picture.crop),
+                from: frame.source_of((f64::from(x), f64::from(y))),
+                frame,
             };
             return;
         }
@@ -744,6 +807,20 @@ impl Studio {
                     }
                 });
             }
+            Gesture::StageCrop {
+                clip,
+                grip,
+                crop,
+                frame,
+                from,
+            } => {
+                let mut next = cropping::dragged(*grip, *crop, *from, frame.source_of((x, y)));
+                if snap {
+                    next = cropping::rounded(next);
+                }
+                let next = inspector::tidy_crop(next);
+                self.echo_edit(clip, |clip| clip.picture.crop = next);
+            }
             Gesture::StageRotate {
                 clip,
                 rotation,
@@ -790,6 +867,7 @@ impl Studio {
             | Gesture::StageRotate { clip, .. }
             | Gesture::StageStretch { clip, .. }
             | Gesture::StageMask { clip, .. }
+            | Gesture::StageCrop { clip, .. }
             | Gesture::TextWidth { clip, .. }
             | Gesture::TextHeight { clip, .. } => vec![clip],
             Gesture::Paint {
@@ -873,6 +951,16 @@ impl Studio {
                     item,
                     patch: ItemPatch {
                         masks: Some(doc_view::masks_owned(&after.masks)),
+                        ..Default::default()
+                    },
+                });
+            }
+            // The crop, from the crop box's grips or a slide inside it.
+            if after.picture.crop != before.picture.crop {
+                commands.push(Command::UpdateClip {
+                    item,
+                    patch: ItemPatch {
+                        crop: Some(after.picture.crop),
                         ..Default::default()
                     },
                 });

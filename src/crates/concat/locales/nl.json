@@ -108,6 +108,7 @@
   "clipInspector.changePitchWithSpeed": "Toonhoogte meeveranderen met snelheid",
   "clipInspector.chromaKey": "Chromakey",
   "clipInspector.crop": "Bijsnijden",
+  "clipInspector.cropOnStage": "Crop on the preview",
   "clipInspector.customRemoval": "Aangepast verwijderen",
   "clipInspector.darken": "Donkerder",
   "clipInspector.effectLibrary": "Effectenbibliotheek",

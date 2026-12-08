@@ -108,6 +108,7 @@
   "clipInspector.changePitchWithSpeed": "Менять высоту со скоростью",
   "clipInspector.chromaKey": "Хромакей",
   "clipInspector.crop": "Кадрирование",
+  "clipInspector.cropOnStage": "Crop on the preview",
   "clipInspector.customRemoval": "Ручное удаление",
   "clipInspector.darken": "Затемнение",
   "clipInspector.effectLibrary": "Библиотека эффектов",

@@ -108,6 +108,7 @@
   "clipInspector.changePitchWithSpeed": "Hangmagasság változzon a sebességgel",
   "clipInspector.chromaKey": "Chroma key",
   "clipInspector.crop": "Körbevágás",
+  "clipInspector.cropOnStage": "Crop on the preview",
   "clipInspector.customRemoval": "Egyéni eltávolítás",
   "clipInspector.darken": "Sötétítés",
   "clipInspector.effectLibrary": "Effektkönyvtár",

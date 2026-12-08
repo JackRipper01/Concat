@@ -108,6 +108,7 @@
   "clipInspector.changePitchWithSpeed": "속도에 따라 피치 변경",
   "clipInspector.chromaKey": "크로마 키",
   "clipInspector.crop": "자르기",
+  "clipInspector.cropOnStage": "Crop on the preview",
   "clipInspector.customRemoval": "사용자 지정 제거",
   "clipInspector.darken": "어둡게",
   "clipInspector.effectLibrary": "효과 라이브러리",
