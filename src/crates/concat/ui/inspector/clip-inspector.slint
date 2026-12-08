@@ -2423,6 +2423,26 @@ export component VideoPanel inherits VerticalLayout {
             summary: (root.crop-left == 0 && root.crop-top == 0
                 && root.crop-right == 0 && root.crop-bottom == 0) ? I18n.t("common.none")
                 : "\{Math.round(root.crop-left * 100)} · \{Math.round(root.crop-top * 100)} · \{Math.round(root.crop-right * 100)} · \{Math.round(root.crop-bottom * 100)}";
+            // Every edge back to nothing cut, as one undo step. Centred on
+            // the header as RemovalBlock centres its own, at its own size.
+            VerticalLayout {
+                alignment: center;
+                ResetButton {
+                    dirty: root.crop-left != 0 || root.crop-top != 0
+                        || root.crop-right != 0 || root.crop-bottom != 0;
+                    reset => {
+                        root.crop-left = 0;
+                        root.crop-top = 0;
+                        root.crop-right = 0;
+                        root.crop-bottom = 0;
+                        root.set(ClipField.crop-left, 0);
+                        root.set(ClipField.crop-top, 0);
+                        root.set(ClipField.crop-right, 0);
+                        root.set(ClipField.crop-bottom, 0);
+                        root.commit();
+                    }
+                }
+            }
         }
 
         if crop.open: SectionBody {
